@@ -1,0 +1,14 @@
+services:
+  mysql:                    # Servicio de Base de Datos
+    - Imagen: mysql:8.0
+    - Puerto: 3307:3306
+    - Variables de entorno
+    - Volumen persistente
+    - Health check
+    
+  app:                      # Servicio de Node.js
+    - Build desde Dockerfile
+    - Depende de MySQL
+    - Puerto: 8080:8080
+    - Variables de entorno
+    - Volúmenes para desarrollo
